@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>统计概览</title>
+<style>body{font-family:Arial,sans-serif;background:#f6f8fb;padding:30px}.box{max-width:900px;margin:auto;background:#fff;border-radius:12px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.08)}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #eaecef;padding:10px;text-align:left}</style></head>
+<body><div class="box"><h1>调查概览</h1><p>总提交例数：<strong>{{ total }}</strong></p><table><thead><tr><th>中心</th><th>例数</th></tr></thead><tbody>{% for c in centers %}<tr><td>{{ c[0] }}</td><td>{{ c[1] }}</td></tr>{% endfor %}</tbody></table><p style="margin-top:20px"><a href="/admin/export">导出 CSV</a> ｜ <a href="/">返回表单</a></p></div></body></html>

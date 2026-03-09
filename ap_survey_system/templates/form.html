@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>急性胰腺炎患者营养实施状况断面调查病例报告表</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--line:#dfe6ee;--text:#223;--brand:#2563eb}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:1100px;margin:24px auto;padding:0 16px 40px}
+.header{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-radius:16px;padding:24px 28px;box-shadow:0 10px 30px rgba(37,99,235,.25)}
+.header p{margin:.4rem 0 0;opacity:.95}
+.card{background:var(--card);border-radius:14px;padding:22px;margin-top:18px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+@media (max-width:800px){.grid,.grid3{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+.field textarea{min-height:86px;resize:vertical}.small{font-size:12px;color:#667085}.opts{display:flex;flex-wrap:wrap;gap:14px 16px;padding-top:6px}.opts label{font-weight:400;display:flex;align-items:center;gap:6px;margin:0}
+.section-title{margin:0 0 14px;font-size:20px}.sub{font-size:16px;margin:18px 0 10px;color:#1f4bb6}.actions{display:flex;gap:12px;justify-content:flex-end;position:sticky;bottom:0;background:linear-gradient(180deg,rgba(245,247,251,0),rgba(245,247,251,.9) 30%,rgba(245,247,251,1));padding-top:18px}
+button{border:0;border-radius:10px;padding:12px 18px;font-size:15px;cursor:pointer}.primary{background:var(--brand);color:#fff}.secondary{background:#eef2ff;color:#1e40af}
+.flash{background:#fff4e5;border:1px solid #ffd08a;padding:12px 14px;border-radius:10px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1 style="margin:0">急性胰腺炎患者营养实施状况断面调查病例报告表</h1>
+    <p>多中心在线采集版。请根据原调查表填写；无法获得某项信息可填写 N。</p>
+  </div>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="flash">{{ messages[0] }}</div>{% endif %}
+  {% endwith %}
+
+  <form method="post" action="/submit">
+    <div class="card">
+      <h2 class="section-title">一、中心与填表信息</h2>
+      <div class="grid3">
+        <div class="field"><label>参加调查单位名称 *</label><input name="hospital_name" required></div>
+        <div class="field"><label>填表者姓名 *</label><input name="doctor_name" required></div>
+        <div class="field"><label>联系方式</label><input name="doctor_phone"></div>
+        <div class="field"><label>审核者姓名</label><input name="reviewer_name"></div>
+        <div class="field"><label>审核者联系方式</label><input name="reviewer_phone"></div>
+        <div class="field"><label>填表日期时间</label><input type="datetime-local" name="form_datetime"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">二、病人一般情况登记表</h2>
+      <div class="grid3">
+        <div class="field"><label>编号/病例编号 *</label><input name="case_id" required></div>
+        <div class="field"><label>姓名</label><input name="patient_name"></div>
+        <div class="field"><label>住院号</label><input name="inpatient_id"></div>
+        <div class="field"><label>联系人关系</label><input name="contact_relation"></div>
+        <div class="field"><label>联系人电话</label><input name="contact_phone"></div>
+        <div class="field"><label>性别 *</label><select name="sex" required><option value="">请选择</option><option>男</option><option>女</option></select></div>
+        <div class="field"><label>年龄（岁） *</label><input name="age" required></div>
+        <div class="field"><label>身高（厘米）</label><input name="height_cm"></div>
+        <div class="field"><label>入院日期</label><input type="date" name="admission_date"></div>
+        <div class="field"><label>出院日期</label><input type="date" name="discharge_date"></div>
+        <div class="field"><label>既往体重（kg）</label><input name="usual_weight_kg"></div>
+        <div class="field"><label>近日体重（kg）</label><input name="recent_weight_kg"></div>
+      </div>
+      <div class="sub">急性胰腺炎发病病因 *</div>
+      <div class="opts">
+        <label><input type="radio" name="etiology" value="胆源性" required>胆源性</label>
+        <label><input type="radio" name="etiology" value="酒精性">酒精性</label>
+        <label><input type="radio" name="etiology" value="高脂血症性">高脂血症性</label>
+        <label><input type="radio" name="etiology" value="药物">药物</label>
+        <label><input type="radio" name="etiology" value="ERCP术后">ERCP术后</label>
+        <label><input type="radio" name="etiology" value="混合性">混合性</label>
+        <label><input type="radio" name="etiology" value="胰腺先天结构异常">胰腺先天结构异常</label>
+      </div>
+      <div class="field" style="margin-top:10px"><label>若为药物，请写具体药物</label><input name="etiology_drug"></div>
+      <div class="sub">既往基础疾病</div>
+      <div class="opts">
+        <label><input type="checkbox" name="history" value="无">无</label>
+        <label><input type="checkbox" name="history" value="高血压">高血压</label>
+        <label><input type="checkbox" name="history" value="糖尿病">糖尿病</label>
+        <label><input type="checkbox" name="history" value="胆道疾病">胆道疾病</label>
+        <label><input type="checkbox" name="history" value="高脂血症">高脂血症</label>
+        <label><input type="checkbox" name="history" value="急性胰腺炎">急性胰腺炎</label>
+        <label><input type="checkbox" name="history" value="其他">其他</label>
+      </div>
+      <div class="grid3" style="margin-top:10px">
+        <div class="field"><label>AP既往发作次数</label><input name="history_ap_count"></div>
+        <div class="field"><label>其他基础疾病</label><input name="history_other"></div>
+        <div></div>
+      </div>
+      <div class="sub">局部并发症</div>
+      <div class="opts">
+        <label><input type="checkbox" name="local_complications" value="无">无</label>
+        <label><input type="checkbox" name="local_complications" value="急性胰周液体积聚">急性胰周液体积聚</label>
+        <label><input type="checkbox" name="local_complications" value="急性坏死物积聚">急性坏死物积聚</label>
+        <label><input type="checkbox" name="local_complications" value="胰腺假性囊肿">胰腺假性囊肿</label>
+        <label><input type="checkbox" name="local_complications" value="包裹性坏死">包裹性坏死</label>
+        <label><input type="checkbox" name="local_complications" value="感染性胰腺坏死">感染性胰腺坏死</label>
+      </div>
+      <div class="sub">全身并发症</div>
+      <div class="opts">
+        <label><input type="checkbox" name="systemic_complications" value="无">无</label>
+        <label><input type="checkbox" name="systemic_complications" value="全身炎症反应综合征">全身炎症反应综合征</label>
+        <label><input type="checkbox" name="systemic_complications" value="腹腔高压">腹腔高压</label>
+        <label><input type="checkbox" name="systemic_complications" value="腹腔间隔室综合征">腹腔间隔室综合征</label>
+        <label><input type="checkbox" name="systemic_complications" value="器官功能衰竭">器官功能衰竭</label>
+        <label><input type="checkbox" name="systemic_complications" value="其他">其他</label>
+      </div>
+      <div class="field" style="margin-top:10px"><label>全身并发症具体说明</label><input name="systemic_other"></div>
+      <div class="sub">疾病分级 *</div>
+      <div class="opts">
+        <label><input type="radio" name="severity" value="MAP" required>轻症急性胰腺炎（MAP）</label>
+        <label><input type="radio" name="severity" value="MSAP">中度重症急性胰腺炎（MSAP）</label>
+        <label><input type="radio" name="severity" value="SAP">重症急性胰腺炎（SAP）</label>
+      </div>
+      <div class="grid3" style="margin-top:10px">
+        <div class="field"><label>28天临床转归</label><select name="outcome_28d"><option value=""></option><option>存活</option><option>死亡</option><option>失访</option><option>入住ICU</option></select></div>
+        <div class="field"><label>住院时长</label><input name="hospital_days"></div>
+        <div class="field"><label>入住ICU时长</label><input name="icu_days"></div>
+        <div class="field"><label>住院总费用</label><input name="hospital_cost"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">三、药物治疗或操作（前一天）</h2>
+      <div class="opts">
+        <label><input type="checkbox" name="treatments" value="阿片类镇痛药物">阿片类镇痛药物</label>
+        <label><input type="checkbox" name="treatments" value="镇静及抗癫痫药">镇静及抗癫痫药</label>
+        <label><input type="checkbox" name="treatments" value="血管活性药物">血管活性药物</label>
+        <label><input type="checkbox" name="treatments" value="有创机械通气">有创机械通气</label>
+        <label><input type="checkbox" name="treatments" value="无创呼吸机辅助通气">无创呼吸机辅助通气</label>
+        <label><input type="checkbox" name="treatments" value="高流量吸氧">高流量吸氧</label>
+        <label><input type="checkbox" name="treatments" value="抑酸剂">抑酸剂</label>
+        <label><input type="checkbox" name="treatments" value="抑酶剂">抑酶剂</label>
+        <label><input type="checkbox" name="treatments" value="抑炎药物">抑炎药物</label>
+        <label><input type="checkbox" name="treatments" value="抗菌药物">抗菌药物</label>
+        <label><input type="checkbox" name="treatments" value="胃肠动力药">胃肠动力药</label>
+        <label><input type="checkbox" name="treatments" value="抑制胃肠动力药">抑制胃肠动力药</label>
+        <label><input type="checkbox" name="treatments" value="缓泻剂">缓泻剂</label>
+        <label><input type="checkbox" name="treatments" value="峻泻剂">峻泻剂</label>
+        <label><input type="checkbox" name="treatments" value="灌肠药物">灌肠药物</label>
+        <label><input type="checkbox" name="treatments" value="肠道益生菌">肠道益生菌</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">四、营养实施相关情况</h2>
+      <div class="grid3">
+        <div class="field"><label>意识状态</label><select name="consciousness"><option value=""></option><option>清楚</option><option>嗜睡</option><option>谵妄</option><option>浅昏迷</option><option>深昏迷</option></select></div>
+        <div class="field"><label>GCS 睁眼反应</label><input name="gcs_eye"></div>
+        <div class="field"><label>GCS 语言反应</label><input name="gcs_verbal"></div>
+        <div class="field"><label>语言标记</label><select name="gcs_verbal_flag"><option value=""></option><option>E</option><option>T</option></select></div>
+        <div class="field"><label>GCS 肢体反应</label><input name="gcs_motor"></div>
+        <div class="field"><label>胃肠功能评估</label><select name="gi_assessment"><option value=""></option><option>未做评估</option><option>正常</option><option>轻度损害（AGIⅠ级）</option><option>中-重度损害（AGIⅡ-Ⅲ级）</option><option>衰竭（AGIⅣ级）</option></select></div>
+      </div>
+      <div class="sub">初始处理与禁食时间</div>
+      <div class="grid3">
+        <div class="field"><label>禁食</label><select name="fasting"><option value=""></option><option>是</option><option>否</option></select></div>
+        <div class="field"><label>禁食时间</label><input type="datetime-local" name="fasting_time"></div>
+        <div class="field"><label>胃肠减压</label><select name="gi_decompression_initial"><option value=""></option><option>无</option><option>有</option></select></div>
+        <div class="field"><label>呕吐</label><select name="vomit_initial"><option value=""></option><option>无</option><option>有</option></select></div>
+        <div class="field"><label>呕吐次数</label><input name="vomit_initial_count"></div>
+      </div>
+      <div class="sub">是否恢复经口饮食</div>
+      <div class="grid3">
+        <div class="field"><label>状态</label><select name="oral_restarted"><option value=""></option><option>尚未开始</option><option>已经开始</option></select></div>
+        <div class="field"><label>尚未开始原因/其他</label><input name="oral_restart_reason"></div>
+        <div class="field"><label>经口饮食日期时间</label><input type="datetime-local" name="oral_restart_datetime"></div>
+      </div>
+      <div class="sub">前24小时经口饮食</div>
+      <div class="grid3">
+        <div class="field"><label>有无</label><select name="oral24h"><option value=""></option><option>无</option><option>有</option></select></div>
+        <div class="field"><label>开始日期时间</label><input type="datetime-local" name="oral24h_datetime"></div>
+        <div class="field"><label>营养种类</label><select name="oral24h_type"><option value=""></option><option>流质饮食</option><option>半流质饮食</option><option>低脂软食</option></select></div>
+        <div class="field"><label>占平时饮食比例</label><input name="oral24h_ratio"></div>
+      </div>
+      <div class="sub">肠外营养（PN）</div>
+      <div class="grid3">
+        <div class="field"><label>状态</label><select name="pn_started"><option value=""></option><option>尚未开始</option><option>已经开始</option></select></div>
+        <div class="field"><label>开始日期时间</label><input type="datetime-local" name="pn_start_datetime"></div>
+        <div class="field"><label>启动原因</label><input name="pn_reason"></div>
+      </div>
+      <div class="sub">肠内营养（EN）</div>
+      <div class="grid3">
+        <div class="field"><label>状态</label><select name="en_started"><option value=""></option><option>尚未开始</option><option>已经开始</option></select></div>
+        <div class="field"><label>尚未开始原因</label><input name="en_not_started_reason"></div>
+        <div class="field"><label>EN开始日期时间</label><input type="datetime-local" name="en_start_datetime"></div>
+        <div class="field"><label>商品名</label><input name="en_product"></div>
+        <div class="field"><label>能量密度（kcal/ml）</label><input name="en_density"></div>
+        <div class="field"><label>医嘱总量（ml/d）</label><input name="en_order_ml_day"></div>
+        <div class="field"><label>途径</label><select name="en_route"><option value=""></option><option>胃内喂养</option><option>幽门后喂养</option><option>其他</option></select></div>
+        <div class="field"><label>方式</label><select name="en_method"><option value=""></option><option>持续泵注</option><option>重力输注</option><option>间歇推注</option><option>其他</option></select></div>
+        <div class="field"><label>体位</label><select name="en_position"><option value=""></option><option>床头抬高&lt;30°</option><option>床头抬高&gt;30°</option><option>坐位</option><option>其他</option></select></div>
+        <div class="field"><label>实际输注类型</label><select name="en_actual_type"><option value=""></option><option>原液</option><option>稀释液</option><option>加温</option><option>未加温</option></select></div>
+        <div class="field"><label>实际输注量（ml）</label><input name="en_actual_ml"></div>
+        <div class="field"><label>输注时间（小时）</label><input name="en_actual_hours"></div>
+        <div class="field"><label>胃残留量测量次数</label><input name="en_grv_times"></div>
+        <div class="field"><label>胃残留量最大值（ml）</label><input name="en_grv_max_ml"></div>
+        <div class="field"><label>喂养中断：因EN不耐受（次）</label><input name="en_interrupt_intolerance"></div>
+        <div class="field"><label>喂养中断：因检查治疗（次）</label><input name="en_interrupt_exam"></div>
+        <div class="field"><label>喂养中断：其他原因（次）</label><input name="en_interrupt_other"></div>
+      </div>
+      <div class="sub">总体营养摄入量评估</div>
+      <div class="grid3">
+        <div class="field"><label>目标能量（kcal/日）</label><input name="target_kcal"></div>
+        <div class="field"><label>实际摄入能量（kcal/日）</label><input name="actual_kcal"></div>
+        <div class="field"><label>达标率（%）</label><input name="achievement_rate"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">五、喂养耐受性评估</h2>
+      <div class="grid3">
+        <div class="field"><label>恶心</label><select name="nausea"><option value=""></option><option>无</option><option>有</option></select></div>
+        <div class="field"><label>呕吐/返流</label><select name="vomit_reflux"><option value=""></option><option>无</option><option>有</option><option>可疑</option></select></div>
+        <div class="field"><label>胃肠减压</label><select name="gi_decompression_tolerance"><option value=""></option><option>无</option><option>有</option></select></div>
+        <div class="field"><label>减压量（ml）</label><input name="gi_decompression_ml"></div>
+        <div class="field"><label>减压液性状</label><select name="gi_decompression_character"><option value=""></option><option>草绿色</option><option>仅潜血阳性</option><option>咖啡样</option><option>血性</option><option>其他</option></select></div>
+        <div class="field"><label>误吸</label><select name="aspiration"><option value=""></option><option>无</option><option>有</option><option>其他</option></select></div>
+        <div class="field"><label>腹痛</label><select name="abdominal_pain"><option value=""></option><option>无</option><option>偶有且能自行缓解</option><option>有且持续存在</option><option>无法判断</option></select></div>
+        <div class="field"><label>腹胀</label><select name="bloating"><option value=""></option><option>无</option><option>轻微</option><option>明显</option><option>严重</option><option>无法判断</option></select></div>
+        <div class="field"><label>腹内压是否测量</label><select name="iap_measured"><option value=""></option><option>未测量</option><option>测量</option></select></div>
+        <div class="field"><label>腹内压最高值</label><input name="iap_value"></div>
+        <div class="field"><label>腹内压单位</label><select name="iap_unit"><option value=""></option><option>mmHg</option><option>cmH2O</option></select></div>
+        <div class="field"><label>肠鸣音</label><select name="bowel_sound"><option value=""></option><option>无</option><option>弱</option><option>正常</option><option>亢进</option></select></div>
+      </div>
+      <div class="sub">大便情况</div>
+      <div class="grid3">
+        <div class="field"><label>有无</label><select name="stool"><option value=""></option><option>无</option><option>有</option></select></div>
+        <div class="field"><label>次数</label><input name="stool_count"></div>
+        <div class="field"><label>首次排便时间</label><input type="datetime-local" name="stool_first_time"></div>
+        <div class="field"><label>量（ml）</label><input name="stool_ml"></div>
+        <div class="field"><label>形状</label><select name="stool_shape"><option value=""></option><option>成型软便</option><option>稀便</option><option>水样便</option></select></div>
+        <div class="field"><label>出血</label><select name="stool_bleeding"><option value=""></option><option>无</option><option>仅潜血阳性</option><option>黑便</option><option>血便</option></select></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">六、血液实验室检查结果</h2>
+      <div class="grid3">
+        <div class="field"><label>红细胞</label><input name="rbc"></div>
+        <div class="field"><label>血红蛋白</label><input name="hb"></div>
+        <div class="field"><label>红细胞压积</label><input name="hct"></div>
+        <div class="field"><label>血小板</label><input name="platelet"></div>
+        <div class="field"><label>淋巴细胞百分比</label><input name="lymph_pct"></div>
+        <div class="field"><label>白细胞计数</label><input name="wbc"></div>
+        <div class="field"><label>C反应蛋白</label><input name="crp"></div>
+        <div class="field"><label>白蛋白</label><input name="albumin"></div>
+        <div class="field"><label>前白蛋白</label><input name="prealbumin"></div>
+        <div class="field"><label>最高血糖</label><input name="bg_max"></div>
+        <div class="field"><label>最低血糖</label><input name="bg_min"></div>
+        <div class="field"><label>白蛋白/球蛋白</label><input name="alb_glob"></div>
+        <div class="field"><label>降钙素原</label><input name="pct"></div>
+        <div class="field"><label>氧分压</label><input name="pao2"></div>
+        <div class="field"><label>二氧化碳分压</label><input name="paco2"></div>
+        <div class="field"><label>动脉血PH</label><input name="ph"></div>
+        <div class="field"><label>动脉血乳酸</label><input name="lactate"></div>
+        <div class="field"><label>标准碳酸氢盐浓度</label><input name="hco3"></div>
+        <div class="field"><label>血尿素氮</label><input name="bun"></div>
+        <div class="field"><label>肌酐</label><input name="creatinine"></div>
+        <div class="field"><label>血钾</label><input name="k"></div>
+        <div class="field"><label>血钠</label><input name="na"></div>
+        <div class="field"><label>总胆固醇</label><input name="chol"></div>
+        <div class="field"><label>甘油三酯</label><input name="tg"></div>
+        <div class="field"><label>低密度脂蛋白</label><input name="ldl"></div>
+        <div class="field"><label>总胆红素/直胆红素</label><input name="bilirubin"></div>
+        <div class="field"><label>乳酸脱氢酶</label><input name="ldh"></div>
+        <div class="field"><label>D-二聚体</label><input name="ddimer"></div>
+        <div class="field"><label>谷草转氨酶</label><input name="ast"></div>
+        <div class="field"><label>谷丙转氨酶</label><input name="alt"></div>
+      </div>
+      <p class="small">注：填写填表前一天的检查结果；如无则填写最近一次结果；如有多次，填最差值。</p>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" type="reset">清空重填</button>
+      <button class="primary" type="submit">提交并保存</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>
